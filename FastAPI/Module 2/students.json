@@ -1,0 +1,102 @@
+{
+    "S001": {
+        "name": "Rahim Ahmed",
+        "age": 15,
+        "class": 9,
+        "roll": 1,
+        "Math": 85,
+        "English": 78,
+        "Science": 92,
+        "phone": "01712345678"
+    },
+    "S002": {
+        "name": "Karim Hasan",
+        "age": 16,
+        "class": 10,
+        "roll": 2,
+        "Math": 90,
+        "English": 82,
+        "Science": 88,
+        "phone": "01812345678"
+    },
+    "S003": {
+        "name": "Nusrat Jahan",
+        "age": 14,
+        "class": 8,
+        "roll": 3,
+        "Math": 75,
+        "English": 89,
+        "Science": 84,
+        "phone": "01912345678"
+    },
+    "S004": {
+        "name": "Sakib Hossain",
+        "age": 15,
+        "class": 9,
+        "roll": 4,
+        "Math": 68,
+        "English": 75,
+        "Science": 80,
+        "phone": "01612345678"
+    },
+    "S005": {
+        "name": "Mim Akter",
+        "age": 16,
+        "class": 10,
+        "roll": 5,
+        "Math": 95,
+        "English": 91,
+        "Science": 94,
+        "phone": "01512345678"
+    },
+    "S006": {
+        "name": "Tanvir Islam",
+        "age": 14,
+        "class": 8,
+        "roll": 6,
+        "Math": 82,
+        "English": 79,
+        "Science": 86,
+        "phone": "01312345678"
+    },
+    "S007": {
+        "name": "Ayesha Rahman",
+        "age": 15,
+        "class": 9,
+        "roll": 7,
+        "Math": 88,
+        "English": 93,
+        "Science": 90,
+        "phone": "01412345678"
+    },
+    "S008": {
+        "name": "Fahim Chowdhury",
+        "age": 16,
+        "class": 10,
+        "roll": 8,
+        "Math": 72,
+        "English": 80,
+        "Science": 76,
+        "phone": "01798765432"
+    },
+    "S009": {
+        "name": "Sumaiya Islam",
+        "age": 14,
+        "class": 8,
+        "roll": 9,
+        "Math": 91,
+        "English": 87,
+        "Science": 95,
+        "phone": "01898765432"
+    },
+    "S010": {
+        "name": "Arif Hossain",
+        "age": 15,
+        "class": 9,
+        "roll": 10,
+        "Math": 79,
+        "English": 85,
+        "Science": 81,
+        "phone": "01998765432"
+    }
+}
