@@ -1,0 +1,87 @@
+{
+    "B0001": {
+        "title": "Sapiens",
+        "author": "Yuval Noah Harari",
+        "genre": "history",
+        "pages": 443,
+        "rating": 4.8
+    },
+    "B0002": {
+        "title": "The Alchemist",
+        "author": "Paulo Coelho",
+        "genre": "fiction",
+        "pages": 208,
+        "rating": 4.5
+    },
+    "B0003": {
+        "title": "A Brief History of Time",
+        "author": "Stephen Hawking",
+        "genre": "science",
+        "pages": 212,
+        "rating": 4.6
+    },
+    "B0004": {
+        "title": "Atomic Habits",
+        "author": "James Clear",
+        "genre": "biography",
+        "pages": 320,
+        "rating": 4.7
+    },
+    "B0005": {
+        "title": "1984",
+        "author": "George Orwell",
+        "genre": "fiction",
+        "pages": 328,
+        "rating": 4.6
+    },
+    "B0006": {
+        "title": "The Selfish Gene",
+        "author": "Richard Dawkins",
+        "genre": "science",
+        "pages": 360,
+        "rating": 4.4
+    },
+    "B0007": {
+        "title": "Wings of Fire",
+        "author": "A. P. J. Abdul Kalam",
+        "genre": "biography",
+        "pages": 180,
+        "rating": 4.8
+    },
+    "B0008": {
+        "title": "The Diary of a Young Girl",
+        "author": "Anne Frank",
+        "genre": "history",
+        "pages": 283,
+        "rating": 4.7
+    },
+    "B0009": {
+        "title": "The Great Gatsby",
+        "author": "F. Scott Fitzgerald",
+        "genre": "fiction",
+        "pages": 180,
+        "rating": 4.3
+    },
+    "B0010": {
+        "title": "Cosmos",
+        "author": "Carl Sagan",
+        "genre": "science",
+        "pages": 365,
+        "rating": 4.7
+    },
+    "B0013": {
+        "id": "B0013",
+        "title": "Think and grow rich",
+        "author": "Hawking",
+        "genre": "Life",
+        "pages": 345,
+        "rating": 4.7
+    },
+    "B0016": {
+        "title": "Game of Throns",
+        "author": "Hikaw",
+        "genre": "Politics",
+        "pages": 565,
+        "rating": 4.8
+    }
+}
