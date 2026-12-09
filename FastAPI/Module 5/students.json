@@ -100,7 +100,7 @@
         "phone": "01998765432"
     },
     "S015": {
-        "name": "Mithila",
+        "name": "mozan",
         "age": 25,
         "student_class": 12,
         "roll": 1,
@@ -108,16 +108,6 @@
         "English": 89,
         "Science": 76,
         "phone": "017000340"
-    },
-    "S016": {
-        "name": "jokais",
-        "age": 50,
-        "student_class": 99,
-        "roll": 11,
-        "Math": 77,
-        "English": 95,
-        "Science": 91,
-        "phone": "019987654762"
     },
     "S012": {
         "name": "Mon",
