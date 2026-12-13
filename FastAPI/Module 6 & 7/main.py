@@ -34,13 +34,15 @@ def get_db():
     finally:
         db.close()
 
-
 db_dependency = Annotated[Session, Depends(get_db)]
 
+
+# All read method
 @app.get('/')
 def read_todos(db : db_dependency):
     return db.query(Todos).all()
 
+# Specifically read
 @app.get('/todo/{todo_id}')
 def read_specific_todos(db : db_dependency , todo_id : int):
     specific_todo = db.query(Todos).filter(Todos.id == todo_id).first()
@@ -49,7 +51,7 @@ def read_specific_todos(db : db_dependency , todo_id : int):
     else:
         raise HTTPException(status_code = 404, detail = "To do not found")
 
-
+# post or crate Method
 @app.post('/create/')
 def create_todos(db : db_dependency, new_todo : Todo):
     todo_model = Todos(**new_todo.model_dump())
@@ -58,7 +60,7 @@ def create_todos(db : db_dependency, new_todo : Todo):
     return JSONResponse(status_code = 201, content = {'massage' : 'To do created successfully'})
 
 
-# update
+# Update Method
 @app.put('/edit/{todo_id}')
 def update_todos(db:db_dependency, todo_id : int, update_todo: TodoUpdate):
     todo = db.query(Todos).filter(Todos.id == todo_id).first()
@@ -71,3 +73,12 @@ def update_todos(db:db_dependency, todo_id : int, update_todo: TodoUpdate):
     db.commit()
     return JSONResponse(status_code = 200, content = {'massage' : 'To do updated successfully'})
 
+# Delete Method
+@app.delete('/delete/{todo_id}')
+def delete_todos(db : db_dependency, todo_id : int):
+    todo = db.query(Todos).filter(Todos.id == todo_id).first()
+    if todo is None:
+        raise HTTPException(status_code = 404, detail = "To do not found")
+    db.query(Todos).filter(Todos.id == todo_id).delete()
+    db.commit()
+    return JSONResponse(status_code = 200, content = {'massage' : 'To do deleted successfully'})
