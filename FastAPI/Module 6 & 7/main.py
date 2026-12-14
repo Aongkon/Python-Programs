@@ -6,6 +6,7 @@ from table import Todos
 from database import engine, SessionLocal
 from typing import Annotated, Optional
 from fastapi.responses import JSONResponse
+from router import auth
 
 app = FastAPI()
 
@@ -25,7 +26,12 @@ class TodoUpdate(BaseModel): # ey class ta na nile single kono key er value chan
     priority : Optional[int]  = Field(default = None, gt = 0, lt = 6)
     completed : Optional[bool] = Field(default = None)
 
+
+####
 table.Base.metadata.create_all(bind = engine)
+app.include_router(auth.router) # auth connected with main successfully
+
+
 
 def get_db():
     db = SessionLocal()
