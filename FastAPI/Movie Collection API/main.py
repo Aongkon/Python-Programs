@@ -12,9 +12,9 @@ app = FastAPI()
 class Movie(BaseModel):
     title : str
     director : str
-    genre : str
+    genre :  Annotated[str, Field(..., example = 'action, comedy, drama, thriller')]
     duration: int = Field(gt=0)
-    rating: float = Field(ge=0, le=5)
+    rating: float = Field(gt=0, lt=5)
 
 class MovieUpdate(BaseModel):
     title : Optional[str] = Field(default = None)
@@ -44,7 +44,7 @@ db_dependency = Annotated[Session, Depends(get_db)]
 def get_all_movies(db: db_dependency):
     return db.query(Movies).all()
 
-# specific read
+# specific movie
 @app.get('/movie/{movie_id}')
 def get_specific_movie(db:db_dependency, movie_id : int = Path(..., description = "Student id of the student", example = "1, 2, 3, . . . .")):
 
@@ -78,8 +78,6 @@ def view_sorted_movie(db: db_dependency, sorted_by: str = Query(..., description
 
     return sorted_data
 # http://127.0.0.1:8000/sort?sorted_by=id&order=desc
-
-
 
 
 
