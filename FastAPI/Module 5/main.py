@@ -113,7 +113,10 @@ def create_student(student: Student):
     save_data(data)
 
     # return "Successfully student created"
-    return JSONResponse(status_code = 202, content = {"Massage:" "Student created successfully."})
+    return JSONResponse(status_code=202, content={"message": "Student created successfully."}
+)
+
+
 
 @app.put("/edit/{student_id}")
 def update_student(student_id: str, student: StudentUpdate):
@@ -126,7 +129,7 @@ def update_student(student_id: str, student: StudentUpdate):
 
     save_data(data)
 
-    return JSONResponse(status_code = 200, content = {"Massage:" "Student updated successfully."})
+    return JSONResponse(status_code = 200, content = {"message:" "Student updated successfully."})
 
 
 @app.delete("/delete/{student_id}")
