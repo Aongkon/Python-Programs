@@ -5,7 +5,7 @@ class Todos(Base):
 
     __tablename__ = 'todos'
     
-    id = Column(Integer, primary_key = True, index = True) # ekhane nij theke id nibe user er ta nibe na tai index use kora
+    id = Column(Integer, primary_key = True, index = True, autoincrement=True) # ekhane nij theke id nibe user er ta nibe na tai index use kora
     title = Column(String)
     description = Column(String)
     priority = Column(Integer)
@@ -23,6 +23,6 @@ class Users(Base):
     username = Column(String, unique = True)
     firstname = Column(String)
     lastname = Column(String)
-    has_password = Column(String)
+    hash_password = Column(String)
     is_active = Column(Boolean, default = True)
     role = Column(String)

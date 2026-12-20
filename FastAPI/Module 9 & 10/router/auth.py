@@ -36,7 +36,7 @@ def authenticate_user(username, password, db):
     user = db.query(Users).filter(Users.username == username).first()
     if user is None:
         return False
-    elif bcrypt_context.verify(password, user.has_password):
+    elif bcrypt_context.verify(password, user.hash_password):
         # return True
         return user
     return False
@@ -70,7 +70,7 @@ def create_user(db : db_dependency, new_user : CreateUsers):
         username = new_user.username,
         firstname = new_user.firstname,
         lastname = new_user.lastname,
-        has_password = bcrypt_context.hash(new_user.password), # evabe amra password hash kore nite pari ete kew r password dekhte pabe na plus kew ey hash_password ke d-hash o korte parbe na | eta onk jotil hash algorithm
+        hash_password = bcrypt_context.hash(new_user.password), # evabe amra password hash kore nite pari ete kew r password dekhte pabe na plus kew ey hash_password ke d-hash o korte parbe na | eta onk jotil hash algorithm
         is_active = True,
         role = new_user.role
     )

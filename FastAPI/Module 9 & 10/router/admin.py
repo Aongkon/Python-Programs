@@ -1,14 +1,9 @@
 from fastapi import FastAPI, APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from pydantic import BaseModel
 from table import Users
 from fastapi.responses import JSONResponse
-from passlib.context import CryptContext
 from database import SessionLocal
 from typing import Annotated
-from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer # login er builtin form and token decoder er jonno Bearer
-from jose import jwt, JWTError
-from datetime import timedelta, datetime, timezone
 from router.auth import get_current_user
 from table import Todos
 
