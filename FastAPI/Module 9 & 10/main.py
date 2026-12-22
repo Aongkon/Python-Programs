@@ -2,7 +2,7 @@ from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, Field
 import table
-from table import Todos
+from table import Todos, Users
 from database import engine, SessionLocal
 from typing import Annotated, Optional
 from fastapi.responses import JSONResponse
@@ -43,7 +43,6 @@ def get_db():
         yield db
     finally:
         db.close()
-
 
 
 
@@ -141,3 +140,16 @@ def delete_todos(user: user_dependency, db : db_dependency, todo_id : int):
 
     db.commit() # database e save kora
     return JSONResponse(status_code = 200, content = {'massage' : 'To do deleted successfully'})
+
+
+
+# view profile
+@app.get('/user')
+def get_user( user: user_dependency, db: db_dependency): # jey user login ache shey user k dekhate user_dependency use kora hoy
+    if user is None:
+        raise HTTPException(status_code = 404, detail = "Failed Authentication")
+    user_info = db.query(Users).filter(Users.id == user.get('id')).first()
+    return user_info
+
+## Users holo table er name r --> user.get('id') eta jey user login ache shey user er information
+## fist() eta likhle 1st e jey value ta pade shetai dekhabe r filter korbe na but all() dile value pawar porew filter korte thake

@@ -1,11 +1,11 @@
 from fastapi import FastAPI, APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from table import Users
 from fastapi.responses import JSONResponse
 from passlib.context import CryptContext
 from database import SessionLocal
-from typing import Annotated
+from typing import Annotated, Optional
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer # login er builtin form and token decoder er jonno Bearer
 from jose import jwt, JWTError
 from datetime import timedelta, datetime, timezone
@@ -30,6 +30,21 @@ class CreateUsers(BaseModel):  ## data validation er jonno eta kora hoise
     password : str
     # is_active : bool
     role : str
+    phone_number : str
+
+class UserUpdate(BaseModel): # ey class ta na nile single kono key er value change kora posible hobe na
+    email : Optional[str] = Field(default = None) # opntional dewar fole shob golo bar bar update kora lagbe na
+    username : Optional[str] = Field(default = None, max_length = 100)
+    firstname : Optional[str]  = Field(default = None, gt = 0, lt = 100)
+    lastname : Optional[str] = Field(default = None)
+    phone_number : Optional[str] = Field(default = None)
+
+
+class UpdatePassword(BaseModel):
+    current_password : str
+    new_password : str
+
+
 
 
 def authenticate_user(username, password, db):
@@ -51,7 +66,9 @@ def get_bd():
     finally:
         db.close()
 
+
 db_dependency = Annotated[Session, Depends(get_bd)]
+
 
 
 # @router.get('/auth')
@@ -72,7 +89,8 @@ def create_user(db : db_dependency, new_user : CreateUsers):
         lastname = new_user.lastname,
         hash_password = bcrypt_context.hash(new_user.password), # evabe amra password hash kore nite pari ete kew r password dekhte pabe na plus kew ey hash_password ke d-hash o korte parbe na | eta onk jotil hash algorithm
         is_active = True,
-        role = new_user.role
+        role = new_user.role,
+        phone_number = new_user.phone_number
     )
     db.add(user_model) # ey 2 ta line er maddhome database e data add kora hoy
     db.commit()
@@ -107,13 +125,56 @@ def get_current_user(token: Annotated[str, Depends(OAuth2_bearer)]):
 
 
 
+user_dependency = Annotated[dict, Depends(get_current_user)] 
+
+
+
 ## user login function
 @router.post('/login')
 def login_user(db:db_dependency, form_data: Annotated[OAuth2PasswordRequestForm, Depends()]):
     user = authenticate_user(form_data.username, form_data.password, db)
     if not user:
-        return f'Authentication Failed'
+        raise HTTPException(status_code = 401, detail = "Authentication Failed")
     
     token = create_access_token(user.username, user.id, user.role, timedelta(minutes=30))
     # return token
     return {'access_token':token, 'token_type': 'bearer'}
+
+
+
+# edit profile
+@router.put('/edituser')
+def update_user(db:db_dependency, user: user_dependency, user_update : UserUpdate):
+    if user is None:
+        raise HTTPException(status_code = 401, detail = "Authentication Failed")
+    
+    user = db.query(Users).filter(Users.id == user.get('id')).first()
+
+    update_data = user_update.model_dump(exclude_unset = True)
+
+    for key, val in update_data.items():
+        setattr(user, key, val)
+
+    db.commit()
+    return JSONResponse(status_code = 200, content = {'massage' : 'User updated successfully'})
+
+
+
+
+
+# update password
+@router.put('/passwordchange')
+def update_password(db:db_dependency, user: user_dependency, password_update : UpdatePassword):
+    if user is None:
+        raise HTTPException(status_code = 401, detail = "Authentication Failed")
+    
+    user = db.query(Users).filter(Users.id == user.get('id')).first()
+
+    if not bcrypt_context.verify(password_update.current_password, user.hash_password): # ey built in function milaiya dekhe je ages password er sathe mile kina
+        raise HTTPException(status_code = 401, detail = "Wrong Password")
+
+    user.hash_password = bcrypt_context.hash(password_update.new_password)
+
+    db.add(user)
+    db.commit()
+    return JSONResponse(status_code = 200, content = {'massage' : 'Password updated successfully'})
